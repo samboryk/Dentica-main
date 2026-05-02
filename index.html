@@ -17,7 +17,10 @@
     <link rel="preload" href="/assets/js/external/draco/draco_wasm_wrapper.js" as="fetch" crossorigin="anonymous">
     <link rel="preload" href="/assets/js/external/draco/draco_decoder.wasm" as="fetch" type="application/wasm" crossorigin="anonymous">
     <link rel="preload" href="/assets/models/tooth.glb" as="fetch" crossorigin="anonymous">
-    <script type="module" src="/assets/js/external/model-viewer.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="/assets/js/external/gsap.min.js"></script>
     <script src="/assets/js/external/ScrollTrigger.min.js"></script>    
@@ -28,7 +31,23 @@
     <title>Dentica - Сучасна стоматологія</title>
 </head>
 <body>
-  
+  <div id="preloader">
+  <div class="preloader-content">
+    
+    <svg class="star-icon" width="178" height="178" viewBox="0 0 178 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.0278288 88.6943C5.25269 87.6241 10.4845 86.6027 15.6954 85.4631C27.6688 82.8434 39.5099 79.8415 50.5789 74.3381C63.0879 68.1189 71.4852 58.2447 76.7797 45.5354C82.3454 32.1659 85.2188 18.0738 88.0016 3.95386C88.2591 2.64054 88.5373 1.33417 89.2679 0C90.1305 4.2874 90.9515 8.5887 91.8629 12.8622C94.2422 24.0497 96.9556 35.1261 101.366 45.7369C107.377 60.2042 117.556 70.4398 132.027 76.4852C145.559 82.1346 159.821 85.0392 174.111 87.8674C175.412 88.1245 176.713 88.3955 178 89.1042C172.281 90.2925 166.541 91.4182 160.844 92.6898C149.35 95.2539 138.003 98.228 127.386 103.544C115.058 109.714 106.71 119.422 101.429 131.957C95.6476 145.681 92.7604 160.183 89.9218 174.692C89.7131 175.776 89.4835 176.853 88.8435 178C88.2451 174.991 87.6677 171.982 87.0415 168.974C84.4743 156.605 81.7054 144.305 76.9049 132.541C70.8104 117.615 60.3607 107.136 45.4097 101.049C31.8362 95.518 17.5739 92.6134 3.2838 89.7991C2.19152 89.5837 1.09228 89.3683 0 89.1459C0.0069572 88.993 0.0208716 88.8332 0.0278288 88.6804V88.6943Z" fill="#BFDCFF"/>
+</svg>
+
+    
+    <!-- Текст відсотків -->
+    <div class="progress-text" id="progress-text">0%</div>
+    
+    <!-- Смуга завантаження -->
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</div>
  <div class="hero-background">
 <header class="header"  data-aos="fade-down" data-aos-delay="200">
   <div class="container">
@@ -99,21 +118,7 @@
                
               
 <div class="hero-tooth">
-  <model-viewer
-   data-aos="zoom-in" data-aos-delay="100"
-  id="tooth-viewer"
-  src="/assets/models/tooth.glb"
-  draco-decoder-location="/assets/js/external/draco/"
-    loading="eager"
-  reveal="auto"
-  environment-image="neutral"
-  exposure="0.65"
-  tone-mapping="commerce"
-  disable-zoom
-  disable-pan
-  interaction-prompt="none"
-  style="width:85%;height:85%;background:transparent;--poster-color:transparent;">
-  </model-viewer>
+<div id="canvas-container" style="width: 100%; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1;"></div>
 <div class="tooth-shadow"></div>
 </div>
               <div   class="hero-bottom bottom-left">
